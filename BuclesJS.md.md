@@ -24,6 +24,7 @@ const nombres = ["Ana", "Luis", "Marta"];
 for (const nombre of nombres) {
   console.log(nombre);
 }
+```
 
 ### `for...in` 
 ```javascript
@@ -36,6 +37,7 @@ for (const clave in persona) {
 ```javascript
 const numeros = [1, 2, 3];
 numeros.forEach(n => console.log(n));
+```
 
 ### `while` y  `do...while`
 ```javascript
@@ -50,3 +52,4 @@ do {
   console.log("Se ejecuta al menos una vez", j);
   j--;
 } while (j > 0);
+```
