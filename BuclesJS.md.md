@@ -16,3 +16,36 @@ const nombres = ["Ana", "Luis", "Marta"];
 for (let i = 0; i < nombres.length; i++) {
   console.log(nombres[i]);
 }
+
+### `for...of` 
+```javascript
+const nombres = ["Ana", "Luis", "Marta"];
+for (const nombre of nombres) {
+  console.log(nombre);
+}
+
+### `for...in` 
+```javascript
+const persona = { nombre: "Ana", edad: 30 };
+for (const clave in persona) {
+  console.log(clave, "=>", persona[clave]);
+}
+
+### `forEach` 
+```javascript
+const numeros = [1, 2, 3];
+numeros.forEach(n => console.log(n));
+
+### `while` y  `do...while`
+```javascript
+let i = 0;
+while (i < 3) {
+  console.log(i);
+  i++;
+}
+
+let j = 3;
+do {
+  console.log("Se ejecuta al menos una vez", j);
+  j--;
+} while (j > 0);
