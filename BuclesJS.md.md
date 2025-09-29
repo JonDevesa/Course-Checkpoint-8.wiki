@@ -18,7 +18,7 @@ for (let i = 0; i < nombres.length; i++) {
 }
 ```
 
-declaras un índice i, defines la condición i < nombres.length y el incremento i++. Es ideal cuando necesitas el índice (i) para acceder o modificar posiciones concretas.
+**Explicación**: declaras un índice i, defines la condición i < nombres.length y el incremento i++. Es ideal cuando necesitas el índice (i) para acceder o modificar posiciones concretas.
 
 ### `for...of` 
 ```javascript
@@ -28,12 +28,17 @@ for (const nombre of nombres) {
 }
 ```
 
+**Explicación**: itera directamente por los valores del array; más limpio cuando no necesitas el índice. Evita errores de off-by-one porque no manipulas el índice manualmente.
+
 ### `for...in` 
 ```javascript
 const persona = { nombre: "Ana", edad: 30 };
 for (const clave in persona) {
   console.log(clave, "=>", persona[clave]);
 }
+```
+
+**Explicación**: recorre las claves de un objeto (o índices de un array en forma de string). Úsalo para objetos; con arrays preferimos `for...of` o `for`.
 
 ### `forEach` 
 ```javascript
@@ -41,17 +46,26 @@ const numeros = [1, 2, 3];
 numeros.forEach(n => console.log(n));
 ```
 
-### `while` y  `do...while`
+**Explicación**: pasa una función que se ejecuta por cada elemento. Es útil por su legibilidad y porque encaja con programación funcional, pero no puedes usar `break` para salir antes.
+
+### `while`
 ```javascript
 let i = 0;
 while (i < 3) {
   console.log(i);
   i++;
 }
+```
 
+**Explicación**: se evalúa la condición antes de cada iteración; útil cuando la continuación depende de una condición dinámica externa.
+
+### `do...while`
+```javascript
 let j = 3;
 do {
   console.log("Se ejecuta al menos una vez", j);
   j--;
 } while (j > 0);
 ```
+
+**Explicación**: se ejecuta al menos una vez y luego evalúa la condición; útil cuando necesitas que el cuerpo corra al menos una vez (por ejemplo, pedir entrada al usuario y repetir).
