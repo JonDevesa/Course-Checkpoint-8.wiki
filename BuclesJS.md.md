@@ -17,7 +17,7 @@ for (let i = 0; i < nombres.length; i++) {
   console.log(nombres[i]);
 }
 ```
-
+declaras un índice i, defines la condición i < nombres.length y el incremento i++. Es ideal cuando necesitas el índice (i) para acceder o modificar posiciones concretas.
 ### `for...of` 
 ```javascript
 const nombres = ["Ana", "Luis", "Marta"];
