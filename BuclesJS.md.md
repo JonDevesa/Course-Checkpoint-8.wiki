@@ -18,6 +18,9 @@ for (let i = 0; i < nombres.length; i++) {
 }
 ```
 
+<img width="640" height="240" alt="image" src="https://github.com/user-attachments/assets/eb1e177b-8fcc-4f3c-85c2-8aaf945da4e9" />
+
+
 **Explicación**: declaras un índice i, defines la condición i < nombres.length y el incremento i++. Es ideal cuando necesitas el índice (i) para acceder o modificar posiciones concretas.
 
 ### `for...of` 
@@ -27,6 +30,9 @@ for (const nombre of nombres) {
   console.log(nombre);
 }
 ```
+
+<img width="640" height="222" alt="image" src="https://github.com/user-attachments/assets/ada09afc-aa8c-40ea-9826-66a15171f400" />
+
 
 **Explicación**: itera directamente por los valores del array; más limpio cuando no necesitas el índice. Evita errores de off-by-one porque no manipulas el índice manualmente.
 
@@ -38,6 +44,9 @@ for (const clave in persona) {
 }
 ```
 
+<img width="635" height="211" alt="image" src="https://github.com/user-attachments/assets/6324b845-395c-4319-9cb4-631deabc759a" />
+
+
 **Explicación**: recorre las claves de un objeto (o índices de un array en forma de string). Úsalo para objetos; con arrays preferimos `for...of` o `for`.
 
 ### `forEach` 
@@ -45,6 +54,9 @@ for (const clave in persona) {
 const numeros = [1, 2, 3];
 numeros.forEach(n => console.log(n));
 ```
+
+<img width="639" height="226" alt="image" src="https://github.com/user-attachments/assets/17f92f7d-911b-4982-9dd5-e2bb616e6fdf" />
+
 
 **Explicación**: pasa una función que se ejecuta por cada elemento. Es útil por su legibilidad y porque encaja con programación funcional, pero no puedes usar `break` para salir antes.
 
@@ -57,6 +69,9 @@ while (i < 3) {
 }
 ```
 
+<img width="639" height="243" alt="image" src="https://github.com/user-attachments/assets/b66a7b32-68ca-46a4-8555-a79091f31d9a" />
+
+
 **Explicación**: se evalúa la condición antes de cada iteración; útil cuando la continuación depende de una condición dinámica externa.
 
 ### `do...while`
@@ -67,5 +82,8 @@ do {
   j--;
 } while (j > 0);
 ```
+
+<img width="635" height="238" alt="image" src="https://github.com/user-attachments/assets/1696c366-4f4d-4be9-982f-2bce59fea17e" />
+
 
 **Explicación**: se ejecuta al menos una vez y luego evalúa la condición; útil cuando necesitas que el cuerpo corra al menos una vez (por ejemplo, pedir entrada al usuario y repetir).
