@@ -86,7 +86,7 @@ const usuario = { nombre: "Jon", edad: 33, password: "123yebyy" };
 
 // Extraer password y dejar el resto en userSafe
 const { password, ...userSafe } = usuario;
-// password = "secreto", userSafe = { nombre: "Jon", edad: 33 }
+// password = "123yebyy", userSafe = { nombre: "Jon", edad: 33 }
 ```
 
 **Explicación**: En objetos, la sintaxis `{ password, ...userSafe }` separa la propiedad `password` y agrupa todas las demás en `userSafe`. Es una forma común de eliminar o separar datos sensibles antes de enviar un objeto (por ejemplo, devolver un usuario sin la contraseña).
