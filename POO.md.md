@@ -28,6 +28,9 @@ const miCoche = new Coche("Tesla", "Model 3", 2023);
 console.log(miCoche.arrancar());
 ````
 
+<img width="644" height="376" alt="image" src="https://github.com/user-attachments/assets/9987aeb3-959e-4a09-95cf-0876171bb926" />
+
+
 **Explicación**: Definimos la clase `Coche` con un `constructor` que inicializa las propiedades. El método `arrancar()` pertenece a todas las instancias de la clase. Al instanciar con `new Coche(...)`, creamos un objeto con sus propios valores de marca, modelo y año.
 
 
@@ -60,6 +63,8 @@ const moto = new Moto("Yamaha", "MT-07");
 console.log(moto.describir());
 ```
 
+<img width="631" height="578" alt="image" src="https://github.com/user-attachments/assets/d9d9121b-f71c-43e3-a4b7-324fea74e678" />
+
 **Explicación**: La clase `Moto` hereda de `Vehiculo` con `extends`. En el constructor usamos `super()` para llamar al constructor de la clase padre. Además, `Moto` redefine el método `describir()`, mostrando polimorfismo: aunque se llama igual, se comporta de forma diferente.
 
 
@@ -67,7 +72,7 @@ console.log(moto.describir());
 
 ```javascript
 class CuentaBancaria {
-  #saldo = 0; // propiedad privada
+  #saldo = 0;
 
   depositar(cantidad) {
     this.#saldo += cantidad;
@@ -83,6 +88,9 @@ const cuenta = new CuentaBancaria();
 console.log(cuenta.depositar(100)); 
 console.log(cuenta.consultarSaldo());
 ```
+
+<img width="635" height="447" alt="image" src="https://github.com/user-attachments/assets/d14d6cbf-963f-481c-ab05-698e9c6963bd" />
+
 
 **Explicación**: Usamos `#saldo` como campo privado, accesible solo dentro de la clase. Esto es **encapsulación**: protegemos los datos internos para que no puedan modificarse directamente desde fuera. Las operaciones sobre el saldo deben pasar por los métodos públicos `depositar` y `consultarSaldo`.
 
@@ -111,5 +119,8 @@ class Gato extends Animal {
 const animales = [new Animal(), new Perro(), new Gato()];
 animales.forEach(a => console.log(a.hacerSonido()));
 ```
+
+<img width="636" height="541" alt="image" src="https://github.com/user-attachments/assets/cfe3a8c6-20ae-4051-99ec-840f527f547a" />
+
 
 **Explicación**: El método `hacerSonido()` se define en la clase base `Animal`, pero las clases `Perro` y `Gato` lo redefinen. Cuando recorremos un array de distintos animales, cada uno responde de forma diferente al mismo método, lo cual es polimorfismo.
