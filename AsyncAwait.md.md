@@ -16,8 +16,10 @@ async function saludo() {
   return "Hola mundo";
 }
 
-saludo().then(msg => console.log(msg)); // "Hola mundo"
+saludo().then(msg => console.log(msg));
 ````
+
+<img width="637" height="209" alt="image" src="https://github.com/user-attachments/assets/2cec56f4-e342-4ef1-ab3a-ec716c970d94" />
 
 **Explicación**: Aunque `saludo` devuelve directamente un string, al estar marcada como `async` la función en realidad devuelve una promesa que se resuelve con `"Hola mundo"`. Por eso podemos usar `.then()` sobre ella.
 
@@ -30,12 +32,15 @@ function retraso(ms) {
 
 async function ejecutar() {
   console.log("Inicio");
-  await retraso(2000); // espera 2 segundos
+  await retraso(2000);
   console.log("Fin después de 2 segundos");
 }
 
 ejecutar();
 ```
+
+<img width="630" height="342" alt="image" src="https://github.com/user-attachments/assets/0e731f01-ad4a-4910-a4ac-da7c266f8ce5" />
+
 
 **Explicación**: Aquí `await retraso(2000)` hace que la ejecución dentro de `ejecutar()` se pause hasta que la promesa devuelta por `retraso` se cumpla. Esto se comporta como una pausa sin bloquear el hilo principal, lo que sería imposible con código síncrono tradicional.
 
@@ -52,8 +57,11 @@ async function calcular() {
   console.log(`El resultado es ${resultado}`);
 }
 
-calcular(); // después de 1 segundo: "El resultado es 10"
+calcular();
 ```
+
+<img width="637" height="332" alt="image" src="https://github.com/user-attachments/assets/14f423ca-2bb8-4b20-a76c-3b5eeae2b9ec" />
+
 
 **Explicación**: Usamos `await` para capturar el valor devuelto por la promesa `obtenerNumero()`. Una vez resuelta, podemos operar con el resultado directamente como si fuese un valor inmediato, lo que simplifica mucho la lógica.
 
@@ -72,7 +80,10 @@ async function ejecutarConError() {
   }
 }
 
-ejecutarConError(); // "Error capturado: Algo salió mal"
+ejecutarConError();
 ```
+
+<img width="636" height="360" alt="image" src="https://github.com/user-attachments/assets/983e2d38-5914-4641-9b1b-b4dd2c7c0ab5" />
+
 
 **Explicación**: Si la promesa se rechaza, el `await` lanza una excepción que podemos atrapar con `try...catch`. Esto hace que el manejo de errores sea mucho más parecido al de código síncrono, evitando tener múltiples `.catch()` encadenados.
