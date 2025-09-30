@@ -27,6 +27,9 @@ miPromesa
   .catch(error => console.log(error));
 ````
 
+<img width="637" height="356" alt="image" src="https://github.com/user-attachments/assets/cd1905d6-c723-4816-a468-01176dcc41cd" />
+
+
 **Explicación**: Creamos una promesa con el constructor `new Promise()`. Dentro definimos qué ocurre en caso de éxito (`resolve`) o fracaso (`reject`). Luego usamos `.then()` para manejar el resultado correcto y `.catch()` para manejar errores. En este ejemplo, como `exito` es `true`, se ejecuta `resolve` y la consola muestra `"Operación completada con éxito"`.
 
 ### Encadenar promesas con `.then()`
@@ -43,6 +46,9 @@ doble(2)
     console.log(resultado); // 8
   });
 ```
+
+<img width="631" height="322" alt="image" src="https://github.com/user-attachments/assets/f735ec2a-b6fb-41c9-a0cc-ce5b4cad5a3d" />
+
 
 **Explicación**: La función `doble` devuelve una promesa que multiplica el número por 2. Encadenamos `.then()` para que la salida de una promesa se convierta en la entrada de la siguiente. Esto evita anidar funciones como ocurría con los callbacks, logrando un flujo mucho más limpio y legible.
 
@@ -62,6 +68,9 @@ dividir(10, 0)
   .catch(error => console.error(error));
 ```
 
+<img width="637" height="328" alt="image" src="https://github.com/user-attachments/assets/560ba253-e874-40cc-836a-ba7840b62387" />
+
+
 **Explicación**: Si intentamos dividir entre 0, usamos `reject` para rechazar la promesa. Al llamar a `dividir(10, 0)`, el flujo pasa automáticamente al bloque `.catch()`, mostrando el error `"No se puede dividir entre 0"`. Esto demuestra cómo las promesas hacen más fácil el manejo de errores.
 
 ### Usar `Promise.all` para múltiples promesas
@@ -74,5 +83,8 @@ Promise.all([tarea1, tarea2]).then(resultados => {
   console.log(resultados); // ["Tarea 1 lista", "Tarea 2 lista"]
 });
 ```
+
+<img width="753" height="222" alt="image" src="https://github.com/user-attachments/assets/5a6faf27-c398-46b4-aa5b-bde413d2fd10" />
+
 
 **Explicación**: `Promise.all` recibe un array de promesas y devuelve una nueva promesa que se cumple cuando **todas** las promesas del array se resuelven. En este ejemplo, esperamos que terminen `tarea1` y `tarea2`, y luego mostramos un array con los resultados. Si alguna promesa se rechaza, el resultado completo se rechaza.
