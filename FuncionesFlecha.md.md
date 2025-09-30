@@ -13,8 +13,11 @@ A continuación se muestra la **sintaxis**, ejemplos y una explicación detallad
 ### Forma concisa (return implícito)
 ```javascript
 const suma = (a, b) => a + b;
-console.log(suma(2, 3)); // 5
+console.log(suma(2, 3));
 ```
+
+<img width="636" height="158" alt="image" src="https://github.com/user-attachments/assets/9bc2007c-9c13-4cbc-9c55-c19baaef2214" />
+
 
 **Explicación**: En `suma`, la arrow function es muy corta: los parámetros entre paréntesis y => seguido de la expresión. El resultado de a + b se devuelve implícitamente.
 
@@ -25,6 +28,9 @@ const max = (a, b) => {
   return b;
 };
 ```
+
+<img width="633" height="237" alt="image" src="https://github.com/user-attachments/assets/23f45317-2efe-4d57-83da-c066f69c587c" />
+
 
 **Explicación**: En `max`, usamos el cuerpo de bloque porque tenemos más lógica y necesitamos return explícito.
 
