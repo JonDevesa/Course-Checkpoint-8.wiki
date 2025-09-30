@@ -40,11 +40,11 @@ const maximo = Math.max(...nums); // 10
 ### Spread en objetos (clonar/mezclar y sobrescritura)
 
 ```javascript
-const base = { nombre: "Ana", edad: 28 };
-const extra = { ciudad: "Madrid", edad: 30 };
+const base = { nombre: "Jon", edad: 33 };
+const extra = { ciudad: "Bilbao", edad: 37 };
 
 // Mezclar objetos: si hay claves iguales, gana el último spread
-const usuario = { ...base, ...extra }; // { nombre: "Ana", edad: 30, ciudad: "Madrid" }
+const usuario = { ...base, ...extra }; // { nombre: "Jon", edad: 37, ciudad: "Bilbao" }
 
 // Clonar objeto (copia superficial)
 const copiaBase = { ...base };
@@ -60,8 +60,11 @@ function sumar(...args) {
   return args.reduce((suma, n) => suma + n, 0);
 }
 
-console.log(sumar(1, 2, 3)); // 6
+console.log(sumar(1, 2, 3));
 ```
+
+<img width="647" height="206" alt="image" src="https://github.com/user-attachments/assets/6013cdbc-fc9e-429e-b93c-99b0e2517a9c" />
+
 
 **Explicación**: `...args` en la firma convierte todos los argumentos recibidos en un array llamado `args`. Así la función puede manejar un número variable de parámetros. `reduce` suma todos esos valores.
 
@@ -79,11 +82,11 @@ const [primero, ...resto] = [10, 20, 30, 40];
 ### Rest en desestructuración de objetos (excluir propiedades)
 
 ```javascript
-const usuario = { nombre: "Ana", edad: 28, password: "secreto" };
+const usuario = { nombre: "Jon", edad: 33, password: "123yebyy" };
 
 // Extraer password y dejar el resto en userSafe
 const { password, ...userSafe } = usuario;
-// password = "secreto", userSafe = { nombre: "Ana", edad: 28 }
+// password = "secreto", userSafe = { nombre: "Jon", edad: 33 }
 ```
 
 **Explicación**: En objetos, la sintaxis `{ password, ...userSafe }` separa la propiedad `password` y agrupa todas las demás en `userSafe`. Es una forma común de eliminar o separar datos sensibles antes de enviar un objeto (por ejemplo, devolver un usuario sin la contraseña).
@@ -96,15 +99,10 @@ const original = [{ id: 1, nombre: "A" }];
 const copia = [...original];
 
 copia[0].nombre = "B";
-console.log(original[0].nombre); // "B"  <-- cambia también en el original
+console.log(original[0].nombre);
 ```
 
+<img width="634" height="210" alt="image" src="https://github.com/user-attachments/assets/4456adbf-537a-4e48-b30d-00e22a07b8a6" />
+
+
 **Explicación**: Aunque `copia` es un nuevo array, sus elementos (objetos) siguen siendo las mismas referencias que los del array `original`. Cambiar una propiedad del objeto muta la referencia compartida. Si necesitas clonar profundamente (deep copy), debes usar técnicas adicionales (por ejemplo `structuredClone`, librerías o serialización), según el caso.
-
-
-### Buenas prácticas resumidas
-
-* Usa spread para crear copias no mutables y combinar datos sin modificar los originales.
-* Prefiere `{ ...obj }` o `[ ...arr ]` antes que mutar colecciones con métodos destructivos si buscas inmutabilidad.
-* Ten presente la shallow copy: para estructuras anidadas valora una copia profunda.
-* Con objetos fusionados, recuerda que la última propiedad con el mismo nombre sobrescribe las anteriores.
