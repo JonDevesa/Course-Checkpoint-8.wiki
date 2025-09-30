@@ -14,18 +14,24 @@ A continuación tienes ejemplos separados y su explicación.
 ```javascript
 const colores = ["rojo", "verde", "azul"];
 const [primero, segundo] = colores;
-console.log(primero, segundo); // "rojo" "verde"
+console.log(primero, segundo);
 ````
+
+<img width="635" height="172" alt="image" src="https://github.com/user-attachments/assets/1ec230bd-f120-4602-9b6e-2621da29ca3f" />
+
 
 **Explicación**: `[primero, segundo] = colores` toma por posición los elementos del array y los asigna a variables. Si faltan elementos, las variables quedan en `undefined`, salvo que se den valores por defecto.
 
 ### Desestructuración de objetos
 
 ```javascript
-const usuario = { nombre: "Ana", edad: 28, ciudad: "Madrid" };
+const usuario = { nombre: "Jon", edad: 33, ciudad: "Bilbao" };
 const { nombre, ciudad } = usuario;
-console.log(nombre, ciudad); // Ana Madrid
+console.log(nombre, ciudad);
 ```
+
+<img width="633" height="177" alt="image" src="https://github.com/user-attachments/assets/6c2afd26-503e-4cda-82df-a3d55fe0c829" />
+
 
 **Explicación**: `{ nombre, ciudad } = usuario` crea variables con el valor de esas claves dentro del objeto. Solo accede a las propiedades que especifiques.
 
@@ -34,8 +40,10 @@ console.log(nombre, ciudad); // Ana Madrid
 
 ```javascript
 const { nombre: n, telefono = "no-dato" } = usuario;
-console.log(n, telefono); // "Ana" "no-dato"
+console.log(n, telefono);
 ```
+
+<img width="639" height="258" alt="image" src="https://github.com/user-attachments/assets/c57e287a-a9e5-44c4-ba02-7968da322fd7" />
 
 **Explicación**: Con `nombre: n` renombramos la variable para que se llame `n`. Además, como `telefono` no existe en el objeto, se aplica el valor por defecto `"no-dato"`.
 
@@ -48,6 +56,9 @@ let a = 1, b = 2;
 console.log(a, b); // 2 1
 ```
 
+<img width="637" height="175" alt="image" src="https://github.com/user-attachments/assets/d15c8158-fa45-4c51-8b8d-1298013a4b46" />
+
+
 **Explicación**: `[a, b] = [b, a]` es una forma compacta de intercambiar valores de dos variables sin usar una variable auxiliar.
 
 
@@ -59,5 +70,8 @@ function mostrar({ nombre, edad }) {
 }
 mostrar(usuario);
 ```
+
+<img width="640" height="292" alt="image" src="https://github.com/user-attachments/assets/aeed372f-c823-4ca4-bacd-f810e0fad039" />
+
 
 **Explicación**: Al desestructurar directamente en la firma de la función, haces más clara la intención y evitas escribir `obj.nombre` o `obj.edad` dentro del cuerpo de la función.
